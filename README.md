@@ -4,7 +4,8 @@
 
 ## 直接下載安裝 APK
 
-請前往本頁右側（或手機版下方）的 **[Releases](https://github.com/Rallray/mediadrop-android/releases/latest)** 下載 **`MediaDrop-arm64.apk`** 直接安裝即可。
+- **Android 獨立安裝檔（點連結直接下載）**：[下載 MediaDrop-arm64.apk (57 MB)](https://github.com/Rallray/mediadrop-android/raw/main/releases/MediaDrop-arm64.apk)
+- **iPhone (a-Shell) / 電腦版打包**：[下載 mediadrop-mobile.zip](https://github.com/Rallray/mediadrop-android/raw/main/releases/mediadrop-mobile.zip)
 
 ## 主要功能
 

@@ -2,6 +2,7 @@
 build/
 app/build/
 *.apk
+!releases/*.apk
 local.properties
 .idea/
 .DS_Store

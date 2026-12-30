@@ -3,6 +3,13 @@ build/
 app/build/
 *.apk
 !releases/*.apk
+!releases/*.exe
+windows/MediaDrop
+windows/MediaDrop.exe
+web/.venv/
+web/downloads/
+web/__pycache__/
+**/__pycache__/
 local.properties
 .idea/
 .DS_Store

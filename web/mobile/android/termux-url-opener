@@ -1,0 +1,65 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -euo pipefail
+
+# Android「分享 -> Termux」自動觸發腳本（需放在 ~/bin/termux-url-opener）
+RAW_INPUT="${1:-}"
+PROJECT_DIR="$(cat "$HOME/.mediadrop_dir" 2>/dev/null || echo "$HOME/media-downloader")"
+SAVE_DIR="${MEDIADROP_SAVE_DIR:-/sdcard/Download/MediaDrop}"
+
+if [ -z "$RAW_INPUT" ]; then
+  echo "未收到影片網址。"
+  read -r -p "按 Enter 結束..." _
+  exit 1
+fi
+
+mkdir -p "$SAVE_DIR"
+
+clear || true
+echo "========================================"
+echo "  MediaDrop 手機快速下載"
+echo "========================================"
+echo "收到內容：$RAW_INPUT"
+echo ""
+echo "請選擇下載格式："
+echo "  1) MP4 影片 — 最佳畫質"
+echo "  2) MP4 影片 — 1080p Full HD"
+echo "  3) MP4 影片 — 720p HD（省容量）"
+echo "  4) MP3 音訊 — 320 kbps（極高音質）"
+echo "  5) MP3 音訊 — 192 kbps（標準推薦）"
+echo "  6) 開啟網頁介面自訂畫質"
+echo "  0) 取消"
+echo ""
+read -r -p "請輸入數字 [1-6]（預設 1）： " CHOICE
+CHOICE="${CHOICE:-1}"
+
+case "$CHOICE" in
+  1) FMT="mp4"; QUAL="best" ;;
+  2) FMT="mp4"; QUAL="1080" ;;
+  3) FMT="mp4"; QUAL="720" ;;
+  4) FMT="mp3"; QUAL="320" ;;
+  5) FMT="mp3"; QUAL="192" ;;
+  6)
+    ENCODED_URL="$(python -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=""))' "$RAW_INPUT")"
+    (sleep 1.5 && termux-open-url "http://127.0.0.1:8000/?url=${ENCODED_URL}" 2>/dev/null || true) &
+    exec python "$PROJECT_DIR/mobile_server.py" --host 127.0.0.1 --port 8000 --save-dir "$SAVE_DIR"
+    ;;
+  0)
+    exit 0
+    ;;
+  *)
+    FMT="mp4"; QUAL="best"
+    ;;
+esac
+
+echo ""
+echo "開始下載（格式：${FMT^^}，品質：${QUAL}）..."
+python "$PROJECT_DIR/cli.py" "$RAW_INPUT" -f "$FMT" -q "$QUAL" -o "$SAVE_DIR"
+
+# 刷新 Android 相簿與音樂媒體庫，讓新檔案立刻顯示
+if command -v termux-media-scan >/dev/null 2>&1; then
+  termux-media-scan -r "$SAVE_DIR" >/dev/null 2>&1 || true
+fi
+
+echo ""
+echo "已儲存至：$SAVE_DIR"
+read -r -p "按 Enter 關閉視窗..." _

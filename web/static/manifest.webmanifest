@@ -1,0 +1,28 @@
+{
+  "name": "MediaDrop 影音下載器",
+  "short_name": "MediaDrop",
+  "description": "手機單機 MP4 影片 / MP3 音訊下載工具，支援 YouTube、Bilibili 等公開影音連結。",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7f6f2",
+  "theme_color": "#f7f6f2",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "share_target": {
+    "action": "/",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
+}
